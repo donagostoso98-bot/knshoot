@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>KNSHOOT</title>
+<style>
+:root{--bg:#080d18;--panel:#121d30;--cyan:#36e5ff;--muted:#9aabc4;--line:#263750}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#17324b 0,#080d18 45%);color:#f4f8ff;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+main{max-width:520px;margin:auto;padding:28px 18px 50px}
+header{text-align:center;padding:16px 0 22px}.logo{width:68px;height:68px;border:1px solid #36e5ff88;border-radius:22px;display:grid;place-items:center;margin:0 auto 14px;background:#10263a;box-shadow:0 0 30px #36e5ff22;color:var(--cyan);font-size:35px;font-weight:900}
+h1{letter-spacing:2px;font-size:25px;margin:0}header p{color:var(--muted);font-size:11px;letter-spacing:2px;margin:7px 0}
+.notice{border:1px solid #6b572d;background:#211b11;color:#f5d79b;padding:12px;border-radius:13px;font-size:12px;line-height:1.5;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile,.panel{background:linear-gradient(145deg,#15243a,#101827);border:1px solid var(--line);border-radius:18px;padding:17px}
+.tile{min-height:128px;text-align:left;color:white;cursor:pointer}
+.tile:active{transform:scale(.98);border-color:var(--cyan)}
+.tile .num{color:var(--cyan);font-size:11px;font-weight:800}.tile h2{font-size:15px;margin:14px 0 5px}.tile p{font-size:11px;color:var(--muted);margin:0}
+.panel{margin-top:14px;display:none}.panel.active{display:block}
+.panel h2{font-size:17px;margin:0 0 8px}.panel p,.small{font-size:13px;color:var(--muted);line-height:1.5}
+button.action{background:var(--cyan);color:#07121b;border:0;border-radius:12px;padding:12px 15px;font-weight:800;width:100%;margin-top:10px;font-size:13px}
+button.secondary{background:#1b2d43;color:#eaf8ff;border:1px solid #34516d}
+label{display:block;font-size:12px;color:#c7d5e8;margin:14px 0 6px}input[type=range]{width:100%;accent-color:var(--cyan)}
+.value{float:right;color:var(--cyan);font-weight:800}
+.result{padding:12px;background:#0b1422;border:1px solid #263750;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.5}
+.back{background:transparent;color:var(--cyan);border:0;padding:0 0 14px;font-weight:700}
+footer{text-align:center;color:#63758e;font-size:10px;margin-top:26px;letter-spacing:1px}
+</style>
+</head>
+<body><main>
+<header><div class="logo">P</div><h1>KNSHOOT</h1><p>FREE FIRE • PERFORMANCE TOOL</p></header>
+<div class="notice"><b>Transparência:</b> no iPhone 11, a tela é de 60 Hz. Este app não desbloqueia 120 FPS, não altera o Free Fire e não roda otimizações enquanto fica suspenso em segundo plano.</div>
+<div class="grid">
+<button class="tile" onclick="openPanel('fps')"><span class="num">01 / PERFORMANCE</span><h2>FORÇAR 120 FPS</h2><p>Verificar limite do aparelho</p></button>
+<button class="tile" onclick="openPanel('precision')"><span class="num">02 / AIM</span><h2>PRECISION</h2><p>Calibrar sua sensibilidade</p></button>
+<button class="tile" onclick="openPanel('fluid')"><span class="num">03 / SYSTEM</span><h2>FLUIDEZ</h2><p>Checklist de estabilidade</p></button>
+<button class="tile" onclick="openPanel('delay')"><span class="num">04 / RESPONSE</span><h2>0 DELAY</h2><p>Teste de tempo de reação</p></button>
+</div>
+<section id="fps" class="panel"><button class="back" onclick="home()">← VOLTAR</button><h2>FORÇAR 120 FPS</h2><p>O iPhone 11 possui tela de 60 Hz. Um site aberto no Chrome não consegue mudar a taxa de atualização da tela nem forçar o Free Fire a renderizar 120 FPS.</p><div class="result">Resultado do dispositivo: <b style="color:#36e5ff">limite de tela de 60 Hz</b><br>120 FPS reais: não disponíveis neste aparelho.</div><button class="action" onclick="alert('Verificação concluída: iPhone 11 / tela de 60 Hz.')">VERIFICAR COMPATIBILIDADE</button></section>
+<section id="precision" class="panel"><button class="back" onclick="home()">← VOLTAR</button><h2>PRECISION</h2><p>Monte e salve uma referência pessoal de sensibilidade. Os valores não são aplicados automaticamente ao jogo.</p>
+<div id="sliders"></div><button class="action" onclick="saveSensitivity()">SALVAR MINHA CONFIGURAÇÃO</button><div id="saved" class="result">Nenhuma configuração salva nesta sessão.</div></section>
+<section id="fluid" class="panel"><button class="back" onclick="home()">← VOLTAR</button><h2>FLUIDEZ</h2><p>Checklist seguro para ajudar a reduzir travamentos. O Chrome não pode limpar a memória do iPhone nem controlar o desempenho de outro app.</p>
+<div class="result"><label><input type="checkbox"> Fechar apps que não estou usando antes de jogar</label><label><input type="checkbox"> Deixar o iPhone esfriar se estiver quente</label><label><input type="checkbox"> Conferir se há espaço livre no armazenamento</label><label><input type="checkbox"> Atualizar o iOS e o Free Fire pelas lojas oficiais</label><label><input type="checkbox"> Evitar jogar carregando se o aparelho aquecer</label></div></section>
+<section id="delay" class="panel"><button class="back" onclick="home()">← VOLTAR</button><h2>0 DELAY</h2><p>Teste simples de reação. Toque em iniciar e, quando a tela ficar verde, toque o mais rápido possível. Isso mede sua reação, não o atraso do Free Fire ou da rede.</p><div id="reaction" class="result">Pronto para testar?</div><button id="reactionBtn" class="action" onclick="reactionStart()">INICIAR TESTE</button></section>
+<footer>KNSHOOT FF • FERRAMENTA INFORMATIVA</footer>
+</main>
+<script>
+function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelector('.grid').style.display='none';}
+function home(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelector('.grid').style.display='grid';}
+const names=['Geral','Ponto vermelho','Mira 2x','Mira 4x','AWM','Olhadinha'];
+const wrap=document.getElementById('sliders');
+names.forEach((n,i)=>{let v=[90,85,80,75,35,70][i];wrap.insertAdjacentHTML('beforeend',`<label>${n}<span class="value" id="v${i}">${v}</span></label><input aria-label="${n}" type="range" min="0" max="200" value="${v}" oninput="document.getElementById('v${i}').textContent=this.value">`)});
+function saveSensitivity(){let vals=[...wrap.querySelectorAll('input')].map(x=>x.value);document.getElementById('saved').textContent='Sua referência: '+names.map((n,i)=>n+': '+vals[i]).join(' • ');}
+let timer=null,started=0,ready=false;
+function reactionStart(){let b=document.getElementById('reactionBtn'),r=document.getElementById('reaction');if(ready){let ms=Math.round(performance.now()-started);clearTimeout(timer);ready=false;r.textContent='Seu tempo: '+ms+' ms (teste de reação)';b.textContent='TENTAR NOVAMENTE';b.style.background='var(--cyan)';return;}b.disabled=true;r.textContent='Aguarde a tela ficar verde...';b.style.background='#b65a48';let wait=1200+Math.random()*2800;timer=setTimeout(()=>{ready=true;started=performance.now();r.textContent='AGORA! TOQUE NO BOTÃO!';b.textContent='TOCAR AGORA';b.style.background='#39d98a';b.disabled=false;},wait);setTimeout(()=>{if(!ready){b.disabled=false;b.textContent='CANCELAR / TENTAR';}},100);}
+</script></body></html>
